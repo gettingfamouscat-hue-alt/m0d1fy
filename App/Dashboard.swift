@@ -64,7 +64,7 @@ struct Dashboard: View {
                     .overlay(Capsule().stroke(.white.opacity(0.28), lineWidth: 1))
                     .padding(.trailing, 18)
                     .padding(.top, 8)
-                    .accessibilityLabel("Skip prank and stop sound")
+                    .accessibilityLabel("Skip and stop sound")
             }
         }
     }

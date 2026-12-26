@@ -3,7 +3,7 @@ set -euo pipefail
 
 app=${1:?Usage: bash Tests/smoke.sh path/to/Simulator.app output-dir [device-substring]}
 out=${2:?Missing screenshot directory}
-bundle=app.m0d1fy.prank
+bundle=app.m0d1fy.ios
 mkdir -p "$out"
 
 # Use a disposable simulator so a previous run cannot satisfy a checkpoint.

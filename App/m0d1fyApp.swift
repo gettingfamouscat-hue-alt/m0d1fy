@@ -172,9 +172,10 @@ private struct LaunchScreen: View {
             VStack(spacing: 18) {
                 Mark(side: 85)
                 Text("m0d1fy").font(.title.bold())
-                Text("A visual prank with sound. The restart and customization happen only inside this app. Your iPhone settings stay the same.")
-                    .font(.body).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+                Text("Version \(version)")
+                    .font(.system(.subheadline, design: .monospaced))
+                    .foregroundStyle(.secondary)
                 Button("Done") { showInfo = false }.buttonStyle(ActionStyle())
             }
             .padding(26)
@@ -240,7 +241,7 @@ private struct RestartScreen: View {
             }
             .frame(width: 144, height: 4)
             .offset(y: 120)
-            .accessibilityLabel("Simulated restart")
+            .accessibilityLabel("Starting m0d1fy")
             .accessibilityValue("\(Int(progress * 100)) percent")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

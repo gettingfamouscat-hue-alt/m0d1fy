@@ -59,7 +59,7 @@ def device_sdk(binary):
 
 def bundle_info(sdk):
     info = plistlib.loads((ROOT / "App" / "Info.plist").read_bytes())
-    info.update(CFBundleIdentifier="app.m0d1fy.prank", CFBundleSupportedPlatforms=["iPhoneOS"],
+    info.update(CFBundleIdentifier="app.m0d1fy.ios", CFBundleSupportedPlatforms=["iPhoneOS"],
                 MinimumOSVersion="16.0", UIDeviceFamily=[1], DTPlatformName="iphoneos",
                 DTSDKName=sdk)
     return info
