@@ -1,0 +1,210 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="876" Height="556" TextElement.Foreground="#FAFAFC" TextElement.FontFamily="Segoe UI"
+      TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale">
+  <Grid.Resources>
+    <LinearGradientBrush x:Key="Ice" StartPoint="0,0" EndPoint="1,0.3">
+      <GradientStop Offset="0" Color="#D3BEFF"/>
+      <GradientStop Offset="0.49" Color="#F7F7FF"/>
+      <GradientStop Offset="1" Color="#A9F5FE"/>
+    </LinearGradientBrush>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="17,0"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="#1B1B23"/>
+      <Setter Property="BorderBrush" Value="#303039"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Box" CornerRadius="12" BorderThickness="1"
+                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Box" Property="Opacity" Value="0.86"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="#94BFC8"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="#A486FF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Box" Property="Opacity" Value="0.67"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Chrome" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Width" Value="43"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Foreground" Value="#CDCBD7"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="CornerRadius" Value="17"/>
+      <Setter Property="Background" Value="#15151B"/>
+      <Setter Property="BorderBrush" Value="#27272F"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="9,12,9,9"/>
+    </Style>
+    <Style x:Key="GroupHeading" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="19"/>
+      <Setter Property="Margin" Value="12,0,0,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Switch" TargetType="ToggleButton">
+      <Setter Property="Height" Value="56"/>
+      <Setter Property="Foreground" Value="#F2F2F6"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="Row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="10,0" CornerRadius="10">
+              <Grid>
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                <Border x:Name="Track" Background="#393942" CornerRadius="12" Width="42" Height="24" HorizontalAlignment="Right">
+                  <Ellipse x:Name="Knob" HorizontalAlignment="Left" Margin="3" Width="18" Height="18" Fill="#FFFFFF"/>
+                </Border>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#24242D"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Row" Property="BorderBrush" Value="#9581E9"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="#A382F6"/>
+                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+
+  <Border CornerRadius="20" BorderThickness="1" BorderBrush="#373740" Background="#07070B"/>
+  <Grid Margin="1">
+    <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid x:Name="Caption" Background="Transparent" Margin="18,0,14,0">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsHitTestVisible="False">
+        <Image x:Name="SmallLogo" Width="31" Height="31" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="m0d1fy" FontSize="16" FontWeight="SemiBold" Margin="8,0,0,1" VerticalAlignment="Center"/>
+        <Rectangle Width="1" Height="15" Fill="#393943" Margin="15,0"/>
+        <TextBlock Text="WINDOWS   1.0.0" FontFamily="Consolas" FontSize="12" Foreground="#93929F" VerticalAlignment="Center" Margin="0,3,0,0"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button x:Name="Minimize" Style="{StaticResource Chrome}" AutomationProperties.Name="Minimize">
+          <Path Data="M0,5 H12" Stroke="#D8D8DE" StrokeThickness="1.3"/>
+        </Button>
+        <Button x:Name="CloseApp" Style="{StaticResource Chrome}" AutomationProperties.Name="Close">
+          <Path Data="M0,0 L11,11 M11,0 L0,11" Stroke="#D8D8DE" StrokeThickness="1.3"/>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ClipToBounds="True" Margin="1,0,1,10">
+      <Grid x:Name="Hero" Margin="0,0,0,36">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="452"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid Margin="10,0,0,0" IsHitTestVisible="False">
+          <Ellipse Width="425" Height="425">
+            <Ellipse.Fill><RadialGradientBrush>
+              <GradientStop Color="#403768A1" Offset="0"/>
+              <GradientStop Color="#137C54E3" Offset="0.55"/>
+              <GradientStop Color="#006D48B5" Offset="1"/>
+            </RadialGradientBrush></Ellipse.Fill>
+          </Ellipse>
+          <Grid x:Name="Instrument" Width="324" Height="324">
+            <Canvas x:Name="Dial" Width="324" Height="324"/>
+            <Image x:Name="Logo" Width="241" Height="241" RenderOptions.BitmapScalingMode="HighQuality"/>
+          </Grid>
+          <Grid x:Name="Face" Width="252" Height="227" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform><RotateTransform Angle="-9"/></Grid.RenderTransform>
+          </Grid>
+        </Grid>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Width="305" Margin="32,0,0,0">
+          <StackPanel Orientation="Horizontal" Height="23">
+            <Ellipse Width="7" Height="7" Fill="#68F5EA" Margin="1,0,10,0"/>
+            <TextBlock x:Name="Status" Text="READY" Foreground="#C3C3CE" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock x:Name="Heading" Text="m0d1fy" FontWeight="Bold" FontSize="64" Margin="-3,4,0,4"/>
+          <TextBlock x:Name="Subtitle" Text="Windows   ·   No restart" Foreground="#B2B2BE" FontSize="16" Height="47" LineHeight="22" LineStackingStrategy="BlockLineHeight"/>
+          <Button x:Name="Primary" Height="55" Margin="0,17,0,0" FontSize="17" Background="{StaticResource Ice}" BorderBrush="Transparent" Foreground="#090911" AutomationProperties.Name="Jailbreak">
+            <StackPanel Orientation="Horizontal">
+              <Grid x:Name="Lock" Width="20" Height="21" Margin="0,0,10,0">
+                <Path Fill="#0B0A10" Data="M3,9 H14 Q16,9 16,11 V18 Q16,20 14,20 H3 Q1,20 1,18 V11 Q1,9 3,9 Z"/>
+                <Path Stroke="#0B0A10" StrokeThickness="2.4" StrokeEndLineCap="Round" Data="M6,10 V6 A5,5 0 0 1 16,6"/>
+              </Grid>
+              <TextBlock x:Name="Action" Text="Jailbreak" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <Grid x:Name="Panel" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5" Margin="35,0,35,20">
+        <Grid.RowDefinitions><RowDefinition Height="106"/><RowDefinition Height="320"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Customization" FontWeight="Bold" FontSize="36" VerticalAlignment="Center"/>
+          <Ellipse Width="7" Height="7" Fill="#68F5EA" Margin="24,7,9,0"/>
+          <TextBlock Text="ACTIVE" FontFamily="Consolas" Foreground="#C3C3CE" VerticalAlignment="Center" Margin="0,7,0,0" FontSize="13"/>
+        </StackPanel>
+        <Button x:Name="Reset" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Start over"/>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition/><ColumnDefinition Width="15"/><ColumnDefinition/><ColumnDefinition Width="15"/><ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Height="49" Margin="12,0">
+                <Path Data="M2,1 H20 Q22,1 22,3 V14 Q22,16 20,16 H2 Q0,16 0,14 V3 Q0,1 2,1 Z M11,16 V21 M5,21 H17"
+                      Stroke="#C1A8FF" StrokeThickness="1.9" Width="24" Height="24"/>
+                <TextBlock Text="Desktop" Style="{StaticResource GroupHeading}"/>
+              </StackPanel>
+              <Rectangle Fill="#2C2C34" Height="1" Margin="10,6,10,8"/>
+              <StackPanel x:Name="DesktopItems"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Style="{StaticResource Card}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Height="49" Margin="12,0">
+                <Path Data="M3,2 H19 Q22,2 22,5 V17 Q22,20 19,20 H3 Q0,20 0,17 V5 Q0,2 3,2 Z M0,13 H22 M5,16.5 H7 M10,16.5 H12 M15,16.5 H17"
+                      Stroke="#74EAF5" StrokeThickness="1.9" Width="24" Height="24"/>
+                <TextBlock Text="Taskbar" Style="{StaticResource GroupHeading}"/>
+              </StackPanel>
+              <Rectangle Fill="#2C2C34" Height="1" Margin="10,6,10,8"/>
+              <StackPanel x:Name="TaskbarItems"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="4" Style="{StaticResource Card}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Height="49" Margin="12,0">
+                <Path Data="M0,4 H4 M10,4 H22 M7,1 A3,3 0 1 1 6.99,1 M0,12 H12 M18,12 H22 M15,9 A3,3 0 1 1 14.99,9 M0,20 H4 M10,20 H22 M7,17 A3,3 0 1 1 6.99,17"
+                      Stroke="#FFBA7C" StrokeThickness="1.8" Width="24" Height="25"/>
+                <TextBlock Text="System" Style="{StaticResource GroupHeading}"/>
+              </StackPanel>
+              <Rectangle Fill="#2C2C34" Height="1" Margin="10,6,10,8"/>
+              <StackPanel x:Name="SystemItems"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <Canvas x:Name="Stickers" Visibility="Collapsed" IsHitTestVisible="False"/>
+      <Button x:Name="Skip" Content="Skip" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,12,26,0" Visibility="Collapsed"/>
+    </Grid>
+  </Grid>
+</Grid>
