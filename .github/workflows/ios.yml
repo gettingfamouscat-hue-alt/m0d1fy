@@ -1,0 +1,61 @@
+name: iPhone build and simulator check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['App/**', 'm0d1fy.xcodeproj/**', '.github/workflows/ios.yml', 'Tests/**']
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Prepare test-only resources
+        run: |
+          xcodebuild -version
+          python3 Tests/fixtures.py
+          plutil -lint App/Info.plist
+          plutil -lint m0d1fy.xcodeproj/project.pbxproj
+      - name: Compile unsigned iPhone executable
+        run: |
+          xcodebuild -quiet -project m0d1fy.xcodeproj -scheme m0d1fy \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            ARCHS=arm64 build
+          mkdir device
+          cp build/Build/Products/Release-iphoneos/m0d1fy.app/m0d1fy device/
+          file device/m0d1fy
+          xcrun vtool -show-build device/m0d1fy
+          otool -L device/m0d1fy
+          if codesign -d device/m0d1fy 2>/dev/null; then
+            codesign --remove-signature device/m0d1fy
+          fi
+          shasum -a 256 device/m0d1fy
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: iphone-executable
+          path: device/m0d1fy
+          if-no-files-found: error
+          retention-days: 3
+      - name: Build for simulator
+        run: |
+          xcodebuild -quiet -project m0d1fy.xcodeproj -scheme m0d1fy \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG SMOKE" build
+      - name: Exercise the full sequence
+        run: bash Tests/smoke.sh build/Build/Products/Debug-iphonesimulator/m0d1fy.app screenshots
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: simulator-check
+          path: screenshots
+          if-no-files-found: ignore
+          retention-days: 3

@@ -1,0 +1,239 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AD0000010000000000000001 /* m0d1fyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000001 /* m0d1fyApp.swift */; };
+		AD0000010000000000000002 /* Prank.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000002 /* Prank.swift */; };
+		AD0000010000000000000003 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000003 /* Dashboard.swift */; };
+		AD0000010000000000000004 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000004 /* Effects.swift */; };
+		AD0000010000000000000005 /* Mark.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000005 /* Mark.png */; };
+		AD0000010000000000000006 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000006 /* AppIcon60x60@2x.png */; };
+		AD0000010000000000000007 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000007 /* AppIcon60x60@3x.png */; };
+		AD0000010000000000000008 /* laugh.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000008 /* laugh.mp3 */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AD0000020000000000000001 /* m0d1fyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = m0d1fyApp.swift; sourceTree = "<group>"; };
+		AD0000020000000000000002 /* Prank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prank.swift; sourceTree = "<group>"; };
+		AD0000020000000000000003 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		AD0000020000000000000004 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
+		AD0000020000000000000005 /* Mark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Mark.png; sourceTree = "<group>"; };
+		AD0000020000000000000006 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
+		AD0000020000000000000007 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		AD0000020000000000000008 /* laugh.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = laugh.mp3; sourceTree = "<group>"; };
+		AD0000020000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AD000002000000000000000A /* m0d1fy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = m0d1fy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AD0000030000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AD0000040000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				AD0000040000000000000002 /* App */,
+				AD0000040000000000000003 /* Resources */,
+				AD0000040000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AD0000040000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AD0000020000000000000001 /* m0d1fyApp.swift */,
+				AD0000020000000000000002 /* Prank.swift */,
+				AD0000020000000000000003 /* Dashboard.swift */,
+				AD0000020000000000000004 /* Effects.swift */,
+				AD0000020000000000000009 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AD0000040000000000000003 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AD0000020000000000000005 /* Mark.png */,
+				AD0000020000000000000006 /* AppIcon60x60@2x.png */,
+				AD0000020000000000000007 /* AppIcon60x60@3x.png */,
+				AD0000020000000000000008 /* laugh.mp3 */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AD0000040000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (AD000002000000000000000A /* m0d1fy.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AD0000050000000000000001 /* m0d1fy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD00000A0000000000000002 /* Build configuration list for PBXNativeTarget "m0d1fy" */;
+			buildPhases = (
+				AD0000080000000000000001 /* Sources */,
+				AD0000030000000000000001 /* Frameworks */,
+				AD0000070000000000000001 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = m0d1fy;
+			productName = m0d1fy;
+			productReference = AD000002000000000000000A /* m0d1fy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AD0000060000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AD0000050000000000000001 = { CreatedOnToolsVersion = 16.0; };
+				};
+			};
+			buildConfigurationList = AD00000A0000000000000001 /* Build configuration list for PBXProject "m0d1fy" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = AD0000040000000000000001;
+			productRefGroup = AD0000040000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AD0000050000000000000001 /* m0d1fy */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AD0000070000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD0000010000000000000005 /* Mark.png in Resources */,
+				AD0000010000000000000006 /* AppIcon60x60@2x.png in Resources */,
+				AD0000010000000000000007 /* AppIcon60x60@3x.png in Resources */,
+				AD0000010000000000000008 /* laugh.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AD0000080000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD0000010000000000000001 /* m0d1fyApp.swift in Sources */,
+				AD0000010000000000000002 /* Prank.swift in Sources */,
+				AD0000010000000000000003 /* Dashboard.swift in Sources */,
+				AD0000010000000000000004 /* Effects.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AD0000090000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AD0000090000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AD0000090000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.m0d1fy.prank;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AD0000090000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.m0d1fy.prank;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AD00000A0000000000000001 /* Build configuration list for PBXProject "m0d1fy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD0000090000000000000001 /* Debug */,
+				AD0000090000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD00000A0000000000000002 /* Build configuration list for PBXNativeTarget "m0d1fy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD0000090000000000000003 /* Debug */,
+				AD0000090000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AD0000060000000000000001 /* Project object */;
+}

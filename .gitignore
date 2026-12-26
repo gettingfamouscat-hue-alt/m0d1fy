@@ -1,0 +1,14 @@
+# Media are included only in the local app and source archive.
+/Branding/
+/Resources/
+*.mp3
+*.png
+*.ipa
+/.build/
+/dist/
+/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+__pycache__/
