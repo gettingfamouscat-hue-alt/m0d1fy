@@ -7,7 +7,7 @@ on:
     paths: ['App/**', 'm0d1fy.xcodeproj/**', '.github/workflows/ios.yml', 'Tests/**']
 
 permissions:
-  contents: read
+  contents: write  # Save build outputs in a private draft release.
 
 jobs:
   iphone:
@@ -38,12 +38,13 @@ jobs:
             codesign --remove-signature device/m0d1fy
           fi
           shasum -a 256 device/m0d1fy
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: iphone-executable
-          path: device/m0d1fy
-          if-no-files-found: error
-          retention-days: 3
+      - name: Save the device build as a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" device/m0d1fy \
+            --draft --target "$GITHUB_SHA" --title "m0d1fy • device build $GITHUB_RUN_NUMBER" \
+            --notes "Unsigned executable only. Add local resources with Tools/package.py. Simulator images use a substitute mark."
       - name: Build for simulator
         run: |
           xcodebuild -quiet -project m0d1fy.xcodeproj -scheme m0d1fy \
@@ -52,10 +53,12 @@ jobs:
             SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG SMOKE" build
       - name: Exercise the full sequence
         run: bash Tests/smoke.sh build/Build/Products/Debug-iphonesimulator/m0d1fy.app screenshots
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      - name: Attach simulator checkpoints to the draft
         if: always()
-        with:
-          name: simulator-check
-          path: screenshots
-          if-no-files-found: ignore
-          retention-days: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ls screenshots/*.png >/dev/null 2>&1; then
+            (cd screenshots && zip -q ../simulator-check.zip *.png)
+            gh release upload "build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" simulator-check.zip
+          fi
