@@ -1,10 +1,19 @@
 # m0d1fy
 
-An offline demo for Windows and iPhone with a dark interface, a custom progress dial and 12 interactive switches. All effects stay inside the app.
+An offline iPhone simulation built with SwiftUI, plus a separate Windows desktop demo. All effects stay inside the app.
 
 [Windows EXE](https://github.com/gettingfamouscat-hue-alt/m0d1fy/releases/latest/download/m0d1fy.exe) · [iPhone IPA](https://github.com/gettingfamouscat-hue-alt/m0d1fy/releases/latest/download/m0d1fy.ipa) · [Release notes](https://github.com/gettingfamouscat-hue-alt/m0d1fy/releases/latest)
 
-Choose **Jailbreak**, wait for the dial to finish, then try a switch on the **Customization** screen.
+## iPhone simulation in 1.1.0
+
+The first time you open the app, tap **Jailbreak**. After the dial finishes and the screen briefly goes black, the simulated iPhone starts. It identifies itself as iOS 27.2.1 in **Settings → About**. This version label belongs to the simulation.
+
+- **m0d1fy** changes icon layout, dock, and Lock Screen settings. Tap the house or the lower bar to return Home. **Respring** reloads the simulation while keeping your settings.
+- **Sileo** installs local visual tweaks. **Import IPA or DEB** reads package metadata in Files. For an IPA, choose Info, Pixel Pad, Counter, or Calculator and swipe left on the Home Screen to see the tile. For a DEB, choose a built-in visual effect. Swipe left on an installed item to remove it. The importer never extracts or executes package code or install scripts.
+- **Themes** changes the wallpaper and icon style. **Lock** shows the Lock Screen. Swipe up to unlock. **Controls** adjusts brightness, playback volume and radio switches inside the simulation.
+- **OTE** returns to the launcher. Tap **Open m0d1fy** or reopen the app to return directly to the simulated Home Screen. Appearance, installed effects and package metadata persist locally. Notes and messages last only for the session.
+
+The iPhone runs a simulation. It does not modify iOS, install system packages, send messages, or place calls. The separate Windows build and the 1.0.0 release still use the original customization panel.
 
 ## Run on Windows
 
@@ -31,7 +40,7 @@ The build produces `dist/m0d1fy.exe`. The tests run offscreen without playing so
 
 ## Build and verify on macOS
 
-The complete local project includes the artwork and audio. If using a Git checkout or GitHub's source archive, download the matching IPA and place it at the project root. On macOS, copy the bundled resources into the project with these commands.
+The complete local project includes the artwork and audio. For a Git checkout or GitHub source archive, you can use the original 1.0.0 IPA for the four unchanged resources. Place it at the project root as `m0d1fy.ipa`. On macOS, copy the bundled resources into the project with these commands.
 
 ```sh
 mkdir -p Resources
