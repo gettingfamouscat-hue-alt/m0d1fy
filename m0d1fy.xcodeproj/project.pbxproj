@@ -10,6 +10,10 @@
 		AD0000010000000000000002 /* Prank.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000002 /* Prank.swift */; };
 		AD0000010000000000000003 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000003 /* Dashboard.swift */; };
 		AD0000010000000000000004 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000004 /* Effects.swift */; };
+		AD000001000000000000000B /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD000002000000000000000B /* Artwork.swift */; };
+		AD000001000000000000000C /* Packages.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD000002000000000000000C /* Packages.swift */; };
+		AD000001000000000000000D /* MiniApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD000002000000000000000D /* MiniApps.swift */; };
+		AD000001000000000000000E /* SystemViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD000002000000000000000E /* SystemViews.swift */; };
 		AD0000010000000000000005 /* Mark.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000005 /* Mark.png */; };
 		AD0000010000000000000006 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000006 /* AppIcon60x60@2x.png */; };
 		AD0000010000000000000007 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = AD0000020000000000000007 /* AppIcon60x60@3x.png */; };
@@ -21,6 +25,10 @@
 		AD0000020000000000000002 /* Prank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prank.swift; sourceTree = "<group>"; };
 		AD0000020000000000000003 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
 		AD0000020000000000000004 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
+		AD000002000000000000000B /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		AD000002000000000000000C /* Packages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Packages.swift; sourceTree = "<group>"; };
+		AD000002000000000000000D /* MiniApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniApps.swift; sourceTree = "<group>"; };
+		AD000002000000000000000E /* SystemViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemViews.swift; sourceTree = "<group>"; };
 		AD0000020000000000000005 /* Mark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Mark.png; sourceTree = "<group>"; };
 		AD0000020000000000000006 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
 		AD0000020000000000000007 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
@@ -55,6 +63,10 @@
 				AD0000020000000000000002 /* Prank.swift */,
 				AD0000020000000000000003 /* Dashboard.swift */,
 				AD0000020000000000000004 /* Effects.swift */,
+				AD000002000000000000000B /* Artwork.swift */,
+				AD000002000000000000000C /* Packages.swift */,
+				AD000002000000000000000D /* MiniApps.swift */,
+				AD000002000000000000000E /* SystemViews.swift */,
 				AD0000020000000000000009 /* Info.plist */,
 			);
 			path = App;
@@ -144,6 +156,10 @@
 				AD0000010000000000000002 /* Prank.swift in Sources */,
 				AD0000010000000000000003 /* Dashboard.swift in Sources */,
 				AD0000010000000000000004 /* Effects.swift in Sources */,
+				AD000001000000000000000B /* Artwork.swift in Sources */,
+				AD000001000000000000000C /* Packages.swift in Sources */,
+				AD000001000000000000000D /* MiniApps.swift in Sources */,
+				AD000001000000000000000E /* SystemViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -180,11 +196,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.m0d1fy.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -198,11 +214,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.m0d1fy.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

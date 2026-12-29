@@ -40,15 +40,33 @@ trap 'xcrun simctl delete "$udid" || true' EXIT
 python3 - "$udid" <<'PY'
 import subprocess, sys
 try:
-    subprocess.run(["xcrun", "simctl", "bootstatus", sys.argv[1], "-b"], check=True, timeout=140)
+    subprocess.run(["xcrun", "simctl", "bootstatus", sys.argv[1], "-b"], check=True, timeout=190)
 except subprocess.TimeoutExpired:
-    sys.exit("Simulator failed to boot within 140 seconds")
+    sys.exit("Simulator failed to boot within 190 seconds")
 PY
 
 xcrun simctl install "$udid" "$app"
 docs="$(xcrun simctl get_app_container "$udid" "$bundle" data)/Documents"
+mkdir -p "$docs"
+python3 - "$docs" <<'PY'
+import sys, plistlib, zipfile, pathlib
+docs = pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(docs / 'Example.ipa', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr('Payload/Example.app/Info.plist', plistlib.dumps({
+        'CFBundleIdentifier':'test.example', 'CFBundleDisplayName':'Example', 'CFBundleShortVersionString':'1.2'}))
+with (docs / 'Example.deb').open('wb') as f:
+    f.write(b'!<arch>\n')
+    for name, data in [('debian-binary',b'2.0\n'),('control.tar',bytes(1024)),('data.tar',bytes(1024))]:
+        f.write(f'{name:<16}{0:<12}{0:<6}{0:<6}{"100644":<8}{len(data):<10}`\n'.encode())
+        f.write(data)
+(docs / 'invalid.ipa').write_bytes(bytes(32))
+PY
 xcrun simctl launch "$udid" "$bundle" -smokeTour
-for stage in home progress reboot panel prank reveal reset; do
+for stage in home progress reboot desktop packages tweaks modified controls lock settings ote resume prank reveal return coldstart; do
+    if [[ "$stage" == coldstart ]]; then
+        xcrun simctl terminate "$udid" "$bundle"
+        xcrun simctl launch "$udid" "$bundle" -smokeTour -checkResume
+    fi
     echo "Waiting for $stage.ready"
     deadline=$((SECONDS + 25))
     until [[ -f "$docs/$stage.ready" ]]; do
@@ -59,11 +77,11 @@ for stage in home progress reboot panel prank reveal reset; do
         fi
         sleep 0.1
     done
-    if [[ "$stage" != reset ]]; then
+    if [[ "$stage" != return ]]; then
         sleep 0.4
         xcrun simctl io "$udid" screenshot "$out/$stage.png"
         test -s "$out/$stage.png"
     fi
     touch "$docs/$stage.next"
 done
-echo "All seven m0d1fy checkpoints passed."
+echo "All sixteen m0d1fy checkpoints passed."

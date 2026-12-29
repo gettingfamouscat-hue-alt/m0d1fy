@@ -12,6 +12,7 @@ struct M0d1fyApp: App {
                 .preferredColorScheme(.dark)
                 .onChange(of: scenePhase) { next in
                     if next == .background { prank.backgrounded() }
+                    if next == .active { prank.activated() }
                 }
         }
     }
@@ -40,7 +41,7 @@ struct RootScreen: View {
                 Color.black.ignoresSafeArea()
             case .reboot:
                 RestartScreen(progress: prank.progress)
-            case .panel, .armed, .prank:
+            case .panel, .prank:
                 Dashboard(prank: prank)
             case .reveal:
                 Reveal(prank: prank)
@@ -141,7 +142,7 @@ private struct LaunchScreen: View {
                         .tracking(-1.8)
                         .monospacedDigit()
                         .lineLimit(1)
-                    Text(running ? prank.message : "iPhone  ·  iOS \(UIDevice.current.systemVersion)")
+                    Text(running ? prank.message : "iPhone  ·  iOS \(Prank.version)")
                         .font(.system(.subheadline, design: .monospaced))
                         .foregroundStyle(Ink.muted)
                         .multilineTextAlignment(.center)
@@ -151,18 +152,18 @@ private struct LaunchScreen: View {
                 .padding(.top, narrow ? 24 : 36)
                 Spacer(minLength: 20)
                 Button {
-                    if running { prank.reset() }
+                    if running { prank.cancel() }
                     else { prank.start() }
                 } label: {
                     HStack(spacing: 10) {
-                        if !running {
+                        if !running && !prank.booted {
                             Image(systemName: "lock.open.fill").font(.system(size: 17))
                         }
-                        Text(running ? "Cancel" : "Jailbreak")
+                        Text(running ? "Cancel" : (prank.booted ? "Open m0d1fy" : "Jailbreak"))
                     }
                 }
                 .buttonStyle(ActionStyle(secondary: running))
-                .accessibilityIdentifier(running ? "cancel" : "jailbreak")
+                .accessibilityIdentifier(running ? "cancel" : (prank.booted ? "enter" : "jailbreak"))
             }
             .padding(.horizontal, 26)
             .padding(.top, 10)
